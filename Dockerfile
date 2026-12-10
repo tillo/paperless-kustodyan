@@ -65,7 +65,7 @@ COPY --chown=1000:1000 ./paperless_kustodyan /usr/src/paperless/src/paperless_ku
 # misbehaves (iast-exec.test.sh). ddtrace IAST is proven on this image's CPython 3.14
 # with Django (QA canary, 2026-11-24); NOT on 3.15 (dd-trace-py#17843).
 # renovate: datasource=pypi depName=ddtrace
-ARG DDTRACE_VERSION=4.17.2
+ARG DDTRACE_VERSION=4.17.3
 COPY iast/ /tmp/iast/
 RUN python3 -m pip install --no-cache-dir "ddtrace==${DDTRACE_VERSION}" && \
     install -m 0755 /tmp/iast/iast-exec.sh /usr/local/bin/iast-exec && \
